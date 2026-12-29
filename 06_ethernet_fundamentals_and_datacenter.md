@@ -22,9 +22,9 @@ Datacenter Ethernet has marched through speed generations on a roughly halving c
 - **10 GbE (ratified 2002)**: the first speed designed for the datacenter, enabling server-to-switch and switch-to-switch links well beyond gigabit. 10 GbE drove the first wave of east-west datacenter buildout.
 - **40 GbE**: built as 4 lanes of 10G (4×10G), used for switch uplinks. It was something of a transitional speed.
 - **25 GbE (2016)**: a pivotal innovation. Rather than continuing with 10G lanes, the industry developed a 25G-per-lane SerDes, enabling **25 GbE** for server connections (one lane), **50 GbE** (two lanes), and **100 GbE** (four lanes, 4×25G). The 25G lane displaced both 10G (for servers) and 40G (4×25G = 100G beat 4×10G = 40G on cost-per-bit). This "25G/100G transition" reshaped the datacenter, and the economics of a single fast lane scaling to multiple speeds became the template for all subsequent generations.
-- **100 GbE → 400 GbE**: 400 GbE, built initially as 8×50G PAM4 and then 4×100G PAM4, is the current high-volume datacenter leading edge, used for spine links and increasingly for high-end server and AI connections.
-- **800 GbE (emerging 2024–2025)**: 8×100G PAM4, driven primarily by AI cluster deployments, where each GPU demands hundreds of gigabits per second.
-- **1.6 TbE (roadmap 2026+)**: 8×200G PAM4, the next frontier, requiring 200G-per-lane electrical signaling that pushes the limits of copper and DSP and accelerates the move to linear-drive and co-packaged optics.
+- **100 GbE → 400 GbE**: 400 GbE, built initially as 8×50G PAM4 and then 4×100G PAM4, was the high-volume datacenter generation of the early-to-mid 2020s and remains the workhorse for general-purpose fabrics.
+- **800 GbE (volume from 2024–2025)**: 8×100G PAM4, driven primarily by AI cluster deployments, where each GPU demands hundreds of gigabits per second. By the third quarter of 2026 it was the largest single speed, at 47% of datacenter Ethernet switch revenue (IDC).
+- **1.6 TbE (volume from 2026)**: 8×200G PAM4, standardized as IEEE 802.3dj-2026, requiring 200G-per-lane electrical signaling that pushes the limits of copper and DSP and accelerates the move to linear-drive and co-packaged optics.
 
 ### Reading the IEEE Naming Convention
 
@@ -43,10 +43,10 @@ This section catalogs the principal datacenter Ethernet variants by speed family
 ### 100 Gigabit Ethernet Family
 
 100 GbE remains enormously deployed, in several flavors:
-- **100GBASE-SR4** — 4 lanes of 25G NRZ over multimode fiber with 850 nm VCSELs, reaching ~70 m (OM3) to ~100 m (OM4), using an MPO connector. The rack-scale and intra-row workhorse of the 100G generation; no FEC required at 25G NRZ over short reaches in early variants (later short-reach FEC added for margin).
+- **100GBASE-SR4** — 4 lanes of 25G NRZ over multimode fiber with 850 nm VCSELs, reaching ~70 m (OM3) to ~100 m (OM4), using an MPO connector. The rack-scale and intra-row workhorse of the 100G generation; it relies on RS(528,514) FEC, which IEEE 802.3bm made mandatory for this variant.
 - **100GBASE-DR** — a single lane of 100G PAM4 over single-mode fiber with a 1310 nm laser, reaching 500 m, using RS(544,514) FEC. This single-wavelength 100G is the building block for 400G-DR4 (four of them).
 - **100GBASE-FR1 / FR** — single-lane 100G PAM4, 1310 nm, 2 km single-mode.
-- **100GBASE-LR4** — 4 lanes of 25G NRZ multiplexed by CWDM (1271/1291/1311/1331 nm) onto a single fiber pair, 10 km single-mode. The 10 km reach for campus/DCI.
+- **100GBASE-LR4** — 4 lanes of 25G NRZ multiplexed on the tight LAN-WDM grid (roughly 1295–1310 nm) onto a single fiber pair, 10 km single-mode. The 10 km reach for campus/DCI. (The cheaper 2 km **100G-CWDM4** MSA variant uses the wider 1271/1291/1311/1331 nm CWDM grid.)
 - **100GBASE-CR4** — 4 lanes of 25G NRZ over direct-attach copper, ~5 m, for top-of-rack to server.
 - **100GBASE-KR4** — 4 lanes of 25G NRZ over a backplane, for chassis and blade systems.
 
@@ -59,32 +59,34 @@ This section catalogs the principal datacenter Ethernet variants by speed family
 
 200 GbE saw limited standalone deployment, often skipped in favor of jumping from 100G straight to 400G, but its 50G PAM4 lane technology was the bridge to 400G.
 
-### 400 Gigabit Ethernet — The Current Leading Edge
+### 400 Gigabit Ethernet — The First High-Volume PAM4 Generation
 
-400 GbE is the high-volume frontier of datacenter Ethernet as of the mid-2020s:
+400 GbE carried datacenter Ethernet through the early-to-mid 2020s and is still deployed in enormous volume:
 - **400GBASE-SR8** — 8 lanes of 50G PAM4 over multimode (850 nm VCSEL), ~100 m, with an MPO-16 connector. Intra-rack and intra-row for the 400G generation.
 - **400GBASE-DR4** — 4 lanes of 100G PAM4, 1310 nm EML, 500 m single-mode. Inter-rack within a pod; a key AI-fabric reach.
 - **400GBASE-FR4** — 4×100G PAM4 multiplexed by CWDM4, 2 km single-mode. Cross-pod within a campus.
-- **400GBASE-LR4** — 4×100G PAM4 over LAN-WDM, 10 km. Short DCI.
-- **400GBASE-ZR** — a single coherent wavelength (dual-polarization 16QAM) carrying 400G over 80+ km of amplified DWDM. This is the pluggable coherent variant that revolutionized DCI (File 10), letting a 400G coherent link fit in a QSFP-DD or OSFP module.
-- **400GBASE-ZR+** — an MSA extension of ZR with stronger FEC and longer reach (120+ km, or longer amplified spans).
+- **400G-LR4** (400GBASE-LR4-6 and the 10 km MSA variant) — 4×100G PAM4 over CWDM, 6–10 km. Short DCI.
+- **400ZR** — an OIF implementation agreement rather than an IEEE PHY: a single coherent wavelength (dual-polarization 16QAM) carrying 400G over a single amplified DWDM span of 80–120 km. This is the pluggable coherent variant that revolutionized DCI (File 10), letting a 400G coherent link fit in a QSFP-DD or OSFP module.
+- **400G ZR+** — an MSA extension of ZR with stronger FEC and longer reach (hundreds of kilometers over multiple amplified spans).
 
-### 800 Gigabit Ethernet — Emerging
+### 800 Gigabit Ethernet — The Current Volume Leader
 
 800 GbE, driven by AI, arrived in volume in 2024–2025:
-- **800GBASE-SR8** — 8×100G PAM4, 850 nm, ~50 m multimode.
+- **800GBASE-SR8** — 8×100G PAM4, 850 nm, ~60 m (OM3) to 100 m (OM4) multimode.
 - **800GBASE-DR8** — 8×100G PAM4, 1310 nm, 500 m single-mode.
-- **800GBASE-VR8** — a very-short-reach variant (8×100G PAM4) aimed at co-packaged-optics and board-to-board links under a couple of meters.
+- **800GBASE-VR8** — a lower-cost very-short-reach multimode variant (8×100G PAM4), 30 m on OM3 and 50 m on OM4.
 - **800G client aggregation** — two 400G client streams aggregated for coherent ZR+ transport.
 
 The 800G generation is tightly coupled to AI: the NVIDIA GB200 NVL72 and similar systems drive 800G NIC-to-switch links, and the 800G transceiver market exploded with AI cluster buildout (File 21).
 
-### 1.6 Terabit Ethernet — Roadmap
+### 1.6 Terabit Ethernet — Ratified and Ramping
 
-1.6 TbE is the next frontier, standardized by the **IEEE 802.3dj** task force, whose scope covers 200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s operation on 200G-per-lane signaling. As of mid-2026 the draft had progressed through D2.4 and later revisions with **ratification expected during 2026**, having slipped somewhat from the original schedule — while **1.6T optical modules were already shipping in volume** against the stable draft and multi-vendor plugfests. That gap between shipping product and ratified standard is now normal at each speed step, and it shifts interoperability risk onto the buyer: pre-standard modules interoperate because vendors tested them together, not because a standard guarantees it.
+1.6 TbE became a standard on **9 December 2026**, when the IEEE SA Standards Board approved **IEEE Std 802.3dj-2026**. The amendment covers 200 Gb/s, 400 Gb/s, 800 Gb/s, and 1.6 Tb/s operation on 200G-per-lane signaling over copper and single-mode fiber. Products came first: 1.6T optical modules were already shipping in volume against the stable draft, and Dell'Oro counted **more than one million 1.6 Tbps switch ports** in the third quarter of 2026, the first quarter of volume production. That gap between shipping product and ratified standard is now normal at each speed step, and it shifts interoperability risk onto the buyer: pre-standard modules interoperate because vendors tested them together, not because a standard guarantees it. Buyers of 1.6T equipment delivered before ratification should confirm conformance to the final text.
 
-- **1.6TBASE-SR8 / DR8** — 8 lanes of 200G PAM4 over multimode or single-mode.
-- The defining challenge is **200G-per-lane electrical signaling** (the **200GAUI** attachment-unit interface), which requires roughly 100+ GBaud PAM4 — an extreme DSP and signal-integrity challenge. Driving 200G per lane all the way to a front-panel pluggable becomes so power-hungry that **LPO (Linear-drive Pluggable Optics)** or **co-packaged optics** become near-mandatory at this speed. 1.6 TbE is thus not just a faster Ethernet; it is the speed at which the optical-integration transition (File 13) becomes unavoidable.
+- **1.6TBASE-DR8** — 8 lanes of 200G PAM4 over parallel single-mode fiber, the workhorse variant, with copper (CR8) and backplane (KR8) counterparts.
+- **1.6T over multimode (SR8-class)** — *not* part of 802.3dj. Multimode operation at 200G per lane is being defined separately in the **P802.3ds** task force, which was still at the draft stage in 2026.
+- The defining challenge is **200G-per-lane electrical signaling** (the **200GAUI** attachment-unit interface), which requires roughly 100+ GBaud PAM4 — an extreme DSP and signal-integrity challenge. Driving 200G per lane all the way to a front-panel pluggable is power-hungry enough (a 1.6T pluggable draws on the order of 25–30 W) that **LPO (Linear-drive Pluggable Optics)** and **co-packaged optics** become seriously attractive. They have not proved mandatory: most 1.6T ports shipped in 2026 used conventional DSP-based pluggables. 1.6 TbE is the speed at which the optical-integration transition (File 13) becomes a live procurement decision.
+- **What comes next**: the **P802.3dv** task force, approved in September 2026, is defining 400 Gb/s-per-lane signaling, the basis for 3.2 TbE (File 24).
 
 ## Ethernet Physical Layer Deep Dive
 
@@ -106,7 +108,7 @@ At PAM4 rates, the channel severely distorts the signal, and **equalization** is
 ### Forward Error Correction
 
 FEC is mandatory at PAM4 rates. The principal Ethernet codes:
-- **RS(528,514)** ("Base-R" / "Clause 74" FireCode lineage / KR4-CR4 FEC) — 2.7% overhead, used at 25G NRZ where a modest BER floor improvement suffices; latency ~80 ns.
+- **RS(528,514)** (the "KR4" FEC of Clause 91, not to be confused with the simpler Clause 74 BASE-R "FireCode" FEC) — 2.7% overhead, used at 25G NRZ where a modest BER floor improvement suffices; latency ~80 ns.
 - **RS(544,514)** ("KP4" FEC) — 5.8% overhead, the standard FEC for 50G PAM4 and faster; corrects up to 15 symbol errors per codeword; latency ~100–150 ns.
 - **Low-Latency FEC (LL-FEC)** — Ethernet Technology Consortium variants that reduce FEC latency (toward ~20 ns) at the cost of correction strength, for latency-sensitive RDMA and HPC links.
 
@@ -244,17 +246,19 @@ Because of these pathologies, the goal of good fabric design is to use PFC only 
 
 ### Swift and Timely — Delay-Based Control
 
-**Swift (Google)** and **Timely (Google/Microsoft)** take a delay-based approach, using **RTT measurements** rather than ECN marks as the congestion signal. **Timely** measures RTT directly from ACK timing and adjusts the sending rate based on the RTT gradient (whether RTT is rising or falling) and its absolute value, with less dependence on PFC. **Swift**, deployed in Google's Jupiter fabric, targets keeping the end-to-end RTT close to the base (empty-queue) RTT, handling both short and long flows with a single mechanism and integrating tightly with Google's host networking stack. Delay-based control has the appeal of using a signal (RTT) that directly reflects queueing without requiring switch ECN configuration, and it is influential in the design of next-generation transports (including the Ultra Ethernet Consortium's work).
+**Swift** and **Timely**, both from Google, take a delay-based approach, using **RTT measurements** rather than ECN marks as the congestion signal. **Timely** measures RTT directly from ACK timing and adjusts the sending rate based on the RTT gradient (whether RTT is rising or falling) and its absolute value, with less dependence on PFC. **Swift**, deployed in Google's Jupiter fabric, targets keeping the end-to-end RTT close to the base (empty-queue) RTT, handling both short and long flows with a single mechanism and integrating tightly with Google's host networking stack. Delay-based control has the appeal of using a signal (RTT) that directly reflects queueing without requiring switch ECN configuration, and it is influential in the design of next-generation transports (including the Ultra Ethernet Consortium's work).
 
 ### The Ultra Ethernet Consortium
 
 The culmination of these efforts is the **Ultra Ethernet Consortium (UEC)**, an industry effort (AMD, Broadcom, Cisco, Meta, Microsoft, and many others) to define a complete, modernized Ethernet stack purpose-built for AI and HPC — encompassing a new transport (with improved congestion control, multipathing, and out-of-order delivery tolerance), packet spraying for better load balance, and tighter integration of the layers. UEC represents the open-Ethernet ecosystem's coordinated answer to InfiniBand and to NVIDIA's Spectrum-X, aiming to deliver InfiniBand-class AI fabric performance over a fully open, multi-vendor Ethernet standard. Its progress is one of the most consequential developments in AI networking (Files 15, 24).
 
-The UEC published **specification 1.0 in June 2025** — roughly 560 pages spanning NICs, switches, optics, and cables, with the Ultra Ethernet Transport (UET) at its center — followed by a **1.0.2** maintenance revision in 2026. Implementations are now in the field, including UEC support in commercial and open network operating systems. The market backdrop is favorable: **Ethernet passed InfiniBand in AI back-end networks during 2025** and reached roughly two-thirds of AI-cluster switch revenue by 2026. The caveat worth carrying forward (developed further in Files 23 and 24) is that a large share of that AI Ethernet is NVIDIA's own Spectrum-X, so Ethernet's victory over InfiniBand is not yet the open ecosystem's victory over NVIDIA.
+The UEC published **specification 1.0 in June 2025** — roughly 560 pages spanning NICs, switches, optics, and cables, with the Ultra Ethernet Transport (UET) at its center — followed by maintenance revisions and, on **12 October 2026, by Specification 1.1**. Version 1.1 adds switch-based **In-Network Collectives (INC)**, the open counterpart to SHARP; **Programmable Congestion Management (PCM)**, a standard language and API for writing congestion control on the NIC; **Congestion Signaling (CSIG)**, a compact in-band tag that reports the location and severity of the bottleneck; and a **Unified Forwarding Header** that saves about 20 bytes per packet for scale-up traffic. Implementations are now in the field, including UEC support in commercial and open network operating systems. The market backdrop is favorable: **Ethernet passed InfiniBand in AI back-end networks during 2025** and reached roughly two-thirds of AI-cluster switch revenue by 2026. The caveat worth carrying forward (developed further in Files 23 and 24) is that a large share of that AI Ethernet is NVIDIA's own Spectrum-X, so Ethernet's victory over InfiniBand is not yet the open ecosystem's victory over NVIDIA.
+
+UET is no longer the only next-generation Ethernet transport. In May 2026 OpenAI, together with AMD, Broadcom, Intel, Microsoft, and NVIDIA, published **MRC (Multipath Reliable Connection)** through the Open Compute Project. MRC extends the familiar RoCEv2 reliable connection with packet spraying, selective retransmission, and source routing, borrowing several UEC techniques while keeping the RDMA verbs interface that existing software expects. It is treated in File 15.
 
 ### Scale-Up Ethernet: Ethernet Moves Inside the Pod
 
-A second front opened in 2025–2026: applying Ethernet to the **scale-up** domain — the accelerator-to-accelerator mesh inside a rack or pod that has historically belonged to NVLink and, more recently, to UALink. The **OCP ESUN (Ethernet for Scale-Up Networking)** workstream, launched with AMD, Arista, Arm, Broadcom, Cisco, HPE Networking, Marvell, Meta, Microsoft, NVIDIA, OpenAI, and Oracle participating, targets L2/L3 framing and switching for lossless, error-resilient, mostly single-hop pod-internal topologies, with header optimization for the small, latency-critical transfers characteristic of tensor parallelism. Broadcom's **SUE (Scale-Up Ethernet)**, paired with **Tomahawk Ultra** silicon, is the vendor expression of the same idea. ESUN coordinates explicitly with IEEE 802.3 and the UEC rather than forking from them. See File 24 for the strategic picture and File 15 for the architectural stakes.
+A second front opened in 2025–2026: applying Ethernet to the **scale-up** domain — the accelerator-to-accelerator mesh inside a rack or pod that has historically belonged to NVLink and, more recently, to UALink. The **OCP ESUN (Ethernet for Scale-Up Networking)** workstream, launched with AMD, Arista, Arm, Broadcom, Cisco, HPE Networking, Marvell, Meta, Microsoft, NVIDIA, OpenAI, and Oracle participating, targets L2/L3 framing and switching for lossless, error-resilient, mostly single-hop pod-internal topologies, with header optimization for the small, latency-critical transfers characteristic of tensor parallelism. Broadcom's **SUE (Scale-Up Ethernet)**, paired with **Tomahawk Ultra** silicon, is the vendor expression of the same idea. ESUN coordinates explicitly with IEEE 802.3 and the UEC rather than forking from them, and it published its **1.0 base specification in March 2026**, defining lossless behavior and a compact 4-byte header that replaces the IP/UDP stack inside the pod. This front moved from paper to product quickly: Dell'Oro reported the first volume shipments of Ethernet switches for scale-up networks in the third quarter of 2026. See File 24 for the strategic picture and File 15 for the architectural stakes.
 
 ## Extended Deep Dive: Buffer Sizing, Incast, and the Microburst Problem
 

@@ -38,7 +38,7 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **CLOS / fat-tree** — the dominant datacenter topology with high bisection bandwidth and many equal-cost paths. (File 06)
 
-**CPO (Co-Packaged Optics)** — integrating optical engines into the switch/GPU package to eliminate long electrical SerDes channels; **in production from 2025–2026** (Broadcom TH6-Davisson, NVIDIA Quantum-X and Spectrum-X Photonics). (Files 13, 14, 21)
+**CPO (Co-Packaged Optics)** — integrating optical engines into the switch/GPU package to eliminate long electrical SerDes channels; **in volume production from 2026** (NVIDIA Quantum-X and Spectrum-X Photonics; Broadcom's TH6-Davisson sampling). (Files 13, 14, 21)
 
 **CTLE (Continuous-Time Linear Equalizer)** — analog receiver equalizer compensating frequency-dependent channel loss. (Files 02, 06)
 
@@ -82,7 +82,7 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **FEC (Forward Error Correction)** — redundant coding to correct errors without retransmission; RS(528,514), RS(544,514)/KP4, and soft-decision LDPC. (Files 02, 06, 10)
 
-**FLIT (Flow Control Unit)** — fixed-size unit (242 B in PCIe 6.0) enabling inline FEC. (File 03)
+**FLIT (Flow Control Unit)** — fixed-size unit (256 B in PCIe 6.0 and later, and in CXL 3.x and later) enabling inline FEC. (File 03)
 
 **FlexE (Flexible Ethernet)** — OIF shim layer decoupling Ethernet rate from PHY rate. (File 12)
 
@@ -96,7 +96,7 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **GPUDirect RDMA** — NIC DMA directly to/from GPU memory, bypassing CPU/host memory. (Files 08, 15)
 
-**HBM (High Bandwidth Memory)** — stacked DRAM with a wide interface via TSV/interposer; 1024-bit through HBM3E, **2048-bit at HBM4** (mass production 2026, ~2 TB/s per stack, logic base die). (File 05)
+**HBM (High Bandwidth Memory)** — stacked DRAM with a wide interface via TSV/interposer; 1024-bit through HBM3E, **2048-bit at HBM4** (mass production 2026, 2 TB/s per stack at the JEDEC base rate and up to ~3 TB/s in shipping parts, logic base die). (File 05)
 
 **HCF (Hollow-Core Fiber)** — fiber guiding light in an air core for lower latency and nonlinearity. (File 24)
 
@@ -136,13 +136,13 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 ## O-P
 
-**OCS (Optical Circuit Switch)** — MEMS-based reconfigurable optical switching, deployed by Google in datacenters. (Files 11, 15)
+**OCS (Optical Circuit Switch)** — reconfigurable optical switching (MEMS or liquid crystal), pioneered by Google in datacenters and now sold commercially by Lumentum and Coherent. (Files 11, 15)
 
 **OTN (Optical Transport Network)** — ITU-T G.709 carrier-grade optical transport framing. (File 12)
 
 **PAM4 (4-level Pulse Amplitude Modulation)** — 2 bits/symbol signaling used at 50G+ per lane; requires FEC. (Files 02, 06)
 
-**PCIe (PCI Express)** — the dominant serial board-level interconnect; Gen 1–7. (File 03)
+**PCIe (PCI Express)** — the dominant serial board-level interconnect; Gen 1–7 published, Gen 8 in draft. (File 03)
 
 **PCS (Probabilistic Constellation Shaping)** — shaping QAM symbol probabilities toward Gaussian for ~1–1.5 dB gain. (File 10)
 
@@ -178,11 +178,11 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **TFLN (Thin-Film Lithium Niobate)** — low-Vπ, high-bandwidth modulator technology. (File 09)
 
-**UALink (Ultra Accelerator Link)** — open scale-up accelerator interconnect standard; the **200G 1.0 specification** was published in April 2025 (200 Gbps per lane, up to 1,024 accelerators). (Files 04, 15, 24)
+**UALink (Ultra Accelerator Link)** — open scale-up accelerator interconnect standard; the **200G 1.0 specification** was published in April 2025 (200 Gbps per lane, up to 1,024 accelerators) and 2.0 in April 2026; used so far mainly as a protocol over Ethernet (UALoE) rather than on native switches. (Files 04, 15, 24)
 
 **UCIe (Universal Chiplet Interconnect Express)** — open die-to-die chiplet interconnect standard. (File 05)
 
-**Ultra Ethernet (UEC)** — consortium modernizing Ethernet for AI/HPC fabrics; **specification 1.0 published June 2025**, revision 1.0.2 in 2026. See also UET. (Files 06, 15, 17, 24)
+**Ultra Ethernet (UEC)** — consortium modernizing Ethernet for AI/HPC fabrics; **specification 1.0 published June 2025, 1.1 in October 2026**. See also UET. (Files 06, 15, 17, 24)
 
 ## V-W-Z
 
@@ -210,8 +210,6 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **DCB (Data Center Bridging)** — the set of Ethernet enhancements (PFC, ETS, DCBX) for lossless operation. (File 02)
 
-**DAC (Direct-Attach Copper)** — passive copper cable for short links. (File 02)
-
 **DDR (in InfiniBand)** — Double Data Rate IB generation; (in memory) Double Data Rate DRAM. (Files 05, 07)
 
 **EAM (Electro-Absorption Modulator)** — InP modulator, integrated with a laser as an EML. (File 09)
@@ -223,8 +221,6 @@ This glossary cross-references the key acronyms and terms used throughout the da
 **FC (Fibre Channel)** — the enterprise storage-area-network protocol. (File 18)
 
 **FCoE (Fibre Channel over Ethernet)** — FC over Ethernet; limited market adoption. (File 18)
-
-**Foveros** — Intel's 3D die-stacking packaging. (File 05)
 
 **GBaud** — gigabaud; symbols per second in billions. (File 10)
 
@@ -276,8 +272,6 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **SoIC (System on Integrated Chips)** — TSMC's 3D hybrid-bonding packaging. (File 05)
 
-**SR-IOV (Single Root I/O Virtualization)** — PCIe virtualization exposing virtual functions. (File 03)
-
 **TLP (Transaction Layer Packet)** — the fundamental PCIe transaction unit. (File 03)
 
 **TSV (Through-Silicon Via)** — a vertical interconnect through a die for 3D stacking. (File 05)
@@ -288,17 +282,23 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **XDR (eXtra Data Rate)** — the ~800G-per-port InfiniBand generation. (File 07)
 
-## Terms Added in the 2026 Update
+## Terms Added in the 2026 Updates
 
-**448G (per lane)** — the electrical signaling generation after 224G, the basis of 3.2T optics; demonstrated in active copper cables, drivers, and TIAs at OFC 2026, with OIF **CEI-448G** the corresponding interface work. (Files 21, 24)
+**1600ZR** — the OIF implementation agreement (September 2026) for carrying 1.6T Ethernet on a single coherent wavelength over amplified spans of up to 120 km; successor to 400ZR and 800ZR. (Files 10, 12)
+
+**448G / 400G per lane** — the signaling generation after 224G/200G, the basis of 3.2T optics (the higher number is the raw rate, the lower the Ethernet payload rate); being standardized in IEEE P802.3dv; demonstrated in active copper cables, drivers, and TIAs at OFC 2026, with OIF **CEI-448G** the corresponding interface work. (Files 21, 24)
 
 **800 VDC** — the direct-current rack power distribution architecture adopted to feed AI racks approaching 1 MW, transmitting over 150% more power through the same copper than 415/480 VAC and eliminating conversion stages. (File 25)
 
-**Davisson (TH6-Davisson)** — Broadcom's co-packaged-optics variant of Tomahawk 6; the first shipping switch with 102.4 Tbps of optically enabled capacity. (Files 13, 14)
+**CMX / context memory** — NVIDIA's BlueField-4-based flash tier for sharing inference KV caches across a cluster over RDMA. (File 18)
 
-**ESUN (Ethernet for Scale-Up Networking)** — the OCP workstream defining Ethernet framing and switching for the pod-internal scale-up domain, coordinating with IEEE 802.3 and the UEC. (Files 06, 24)
+**CNSA 2.0** — the US NSA policy requiring post-quantum algorithms in new national-security-system equipment from January 2027. (File 19)
 
-**Helios** — AMD's UALink-based rack-scale system (MI400 series), quoting ~3.6 TB/s of scale-up bandwidth per accelerator across 72 GPUs. (Files 15, 24)
+**Davisson (TH6-Davisson)** — Broadcom's co-packaged-optics variant of Tomahawk 6; the first announced switch with 102.4 Tbps of optically enabled capacity, sampling as of late 2026. (Files 13, 14)
+
+**ESUN (Ethernet for Scale-Up Networking)** — the OCP workstream defining Ethernet framing and switching for the pod-internal scale-up domain, coordinating with IEEE 802.3 and the UEC; base specification 1.0 published March 2026. (Files 06, 24)
+
+**Helios** — AMD's rack-scale system (MI455X), running the UALink protocol over Ethernet switches and quoting ~3.6 TB/s of scale-up bandwidth per accelerator across 72 GPUs. (Files 15, 24)
 
 **Ironwood (TPU v7)** — Google's TPU generation scaling to 256-chip pods and 9,216-chip superpods over optical circuit switching. (Files 11, 15)
 
@@ -306,17 +306,25 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **ML-KEM / ML-DSA / SLH-DSA** — the NIST-standardized post-quantum key-encapsulation and signature algorithms (from CRYSTALS-Kyber, Dilithium, and SPHINCS+ respectively), deployed in hybrid with classical algorithms. (File 19)
 
+**MRC (Multipath Reliable Connection)** — a multipath extension of RoCEv2 published through OCP in 2026 by OpenAI, AMD, Broadcom, Intel, Microsoft, and NVIDIA; combines packet spraying, SRv6 source routing, and multi-plane fabrics. (Files 08, 15, 17)
+
+**Multi-plane fabric** — a scale-out design that splits each NIC port across several parallel, lower-speed networks to increase effective switch radix and resilience. (File 15)
+
 **NVLink Fusion** — NVIDIA's program licensing NVLink to third-party silicon, a departure from the fully closed posture of earlier NVLink generations. (Files 07, 15, 24)
 
 **PQC (Post-Quantum Cryptography)** — cryptography resistant to quantum attack; in networking it primarily replaces key establishment rather than bulk encryption, motivated by the "harvest now, decrypt later" threat. (File 19)
 
-**Scale-across** — the joining of geographically separated AI clusters into a single training or inference domain, driven by per-site power limits; served by products such as Cisco's P200/8223 and NVIDIA's Spectrum-XGS. (Files 12, 24)
+**Scale-across** — the joining of geographically separated AI clusters into a single training or inference domain, driven by per-site power limits; served by products such as Cisco's P200/8223, Broadcom's Jericho 4, and NVIDIA's Spectrum-XGS. (Files 12, 24)
 
 **SUE (Scale-Up Ethernet)** — Broadcom's scale-up Ethernet framing, paired with Tomahawk Ultra silicon. (Files 06, 14, 24)
 
-**UET (Ultra Ethernet Transport)** — the transport at the center of the UEC 1.0 specification: multipath packet spraying, out-of-order delivery with endpoint reassembly, and congestion control that does not depend on PFC. (Files 06, 17, 24)
+**TPU 8t / TPU 8i** — Google's eighth-generation TPUs (2026), split into a training part on a 3D torus and an inference part on the low-diameter Boardfly topology. (Files 11, 15)
 
-**Vera Rubin** — NVIDIA's 2026 platform generation, launched as six co-designed chips: the Vera CPU, Rubin GPU, NVLink 6 Switch, ConnectX-9 SuperNIC, BlueField-4 DPU, and Spectrum-6 Ethernet switch. (Files 07, 15)
+**UET (Ultra Ethernet Transport)** — the transport at the center of the UEC specification: multipath packet spraying, out-of-order delivery with endpoint reassembly, and congestion control that does not depend on PFC. (Files 06, 17, 24)
+
+**Vera Rubin** — NVIDIA's 2026 platform generation, launched as six co-designed chips: the Vera CPU, Rubin GPU, NVLink 6 Switch, ConnectX-9 SuperNIC, BlueField-4 DPU, and Spectrum-6 Ethernet switch; shipping since August 2026. (Files 07, 15)
+
+**XPO (eXtra-dense Pluggable Optics)** — an MSA for a liquid-cooled pluggable module carrying 64×200G (12.8 Tbps). (Files 13, 21)
 
 ## Reference Tables
 
@@ -356,6 +364,7 @@ flowchart LR
 | 50G PAM4 | 200G/400G | HDR 200G |
 | 100G PAM4 | 400G/800G | NDR 400G |
 | 200G PAM4 | 800G/1.6T | XDR 800G |
+| 400G (in development) | 1.6T/3.2T | GDR 1.6T |
 
 ---
 

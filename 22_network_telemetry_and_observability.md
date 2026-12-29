@@ -18,7 +18,7 @@ flowchart LR
 
 **In-band Network Telemetry (INT)** embeds telemetry metadata directly into live data packets as they traverse the network. As a packet passes through each switch, the switch (typically a P4-programmable ASIC, File 14) appends metadata — its switch ID, the egress queue depth at that moment, a hop timestamp, link utilization — into an INT header stack within the packet. The receiver (or a monitoring endpoint) reads the accumulated INT stack, reconstructing the **exact path the packet took and the precise congestion state at every hop**, at microsecond granularity. This is far richer than any sampled or polled telemetry: it reveals the actual queueing experienced by real traffic.
 
-INT is the basis of **Alibaba's HPCC** congestion control (File 06), which uses the precise queue-depth information to compute exact rate adjustments. INT comes in modes — **INT-MD (metadata, full per-hop insertion)** and **INT-XD (export from each node)** — and the Intel Tofino reference implementation popularized it. INT's cost is the per-packet overhead and the need for programmable switches, but for diagnosing the transient congestion that plagues AI fabrics, its visibility is unmatched.
+INT is the basis of **Alibaba's HPCC** congestion control (File 06), which uses the precise queue-depth information to compute exact rate adjustments. INT comes in modes — **INT-MD (eMbed Data, full per-hop insertion into the packet)**, **INT-XD (eXport Data, direct export from each node)**, and **INT-MX (embedded instructions with per-node export)** — and the Intel Tofino reference implementation popularized it. INT's cost is the per-packet overhead and the need for programmable switches, but for diagnosing the transient congestion that plagues AI fabrics, its visibility is unmatched.
 
 ## Streaming Telemetry
 
@@ -60,7 +60,7 @@ Both are widely used for understanding *what* traffic is flowing where, compleme
 - **Time-series forecasting** (LSTM and other models) that predict traffic and capacity needs, enabling proactive action.
 - **Automated root-cause analysis** that correlates events across the fabric to pinpoint the source of a problem.
 
-Commercial AIOps for networking includes **Juniper Mist** (AI-driven wired and wireless operations), **Cisco DNA Assurance**, and others, while hyperscalers build bespoke ML pipelines on their telemetry streams. For AI fabrics, AIOps holds particular promise: detecting the subtle congestion and tail-latency patterns that degrade training efficiency, and automating the diagnosis and remediation that would otherwise require expert human analysis of overwhelming telemetry volumes.
+Commercial AIOps for networking includes **Juniper Mist** (AI-driven wired and wireless operations), **Cisco Catalyst Center Assurance**, and others, while hyperscalers build bespoke ML pipelines on their telemetry streams. For AI fabrics, AIOps holds particular promise: detecting the subtle congestion and tail-latency patterns that degrade training efficiency, and automating the diagnosis and remediation that would otherwise require expert human analysis of overwhelming telemetry volumes.
 
 ## eBPF-Based Observability
 

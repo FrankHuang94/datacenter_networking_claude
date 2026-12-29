@@ -60,7 +60,7 @@ At 50 Gbps per lane and above, the industry transitioned to **PAM4 (4-level Puls
 **Forward Error Correction (FEC)** adds redundant symbols to the data stream so the receiver can detect and correct errors without retransmission. In high-speed datacenter links, FEC is not optional cleanup — it is a fundamental enabler that allows PAM4 to operate at a raw (pre-FEC) bit error rate as high as 10⁻⁴ while delivering a post-FEC BER of 10⁻¹² or better to the upper layers.
 
 The dominant codes are Reed-Solomon:
-- **RS(528,514)**, the "Base-R" or "KR4/CR4" FEC, adds 14 parity symbols to 514 data symbols (2.7% overhead) and corrects up to 7 symbol errors per codeword. It was standardized for 25G NRZ links and adds roughly 80 nanoseconds of latency.
+- **RS(528,514)**, the "KR4" FEC (distinct from the older, weaker BASE-R "FireCode" FEC), adds 14 parity symbols to 514 data symbols (2.7% overhead) and corrects up to 7 symbol errors per codeword. It was standardized for 25G NRZ links and adds roughly 80 nanoseconds of latency.
 - **RS(544,514)**, the "KP4" FEC, adds 30 parity symbols (5.8% overhead), corrects up to 15 symbol errors, and is the workhorse FEC for 50G PAM4 and faster lanes. Its latency is roughly 100–150 nanoseconds.
 
 FEC latency matters intensely for AI and storage RDMA, because it adds directly to every link traversal and therefore to the round-trip time that bounds collective-operation completion. This tension has produced specialized **low-latency FEC (LL-FEC)** schemes from the Ethernet Technology Consortium that trade some correction strength for reduced latency, and it occasionally leads operators to disable FEC entirely on very short, very clean links — a risky optimization, since an uncorrected error on an RDMA flow can be far more costly than the FEC latency it saves.
@@ -75,7 +75,7 @@ The data link layer frames bits into addressable units and governs access to the
 
 An Ethernet frame, as it appears on the wire, comprises:
 - **Preamble (7 bytes)** and **Start Frame Delimiter (SFD, 1 byte)** — a known pattern that lets the receiver synchronize its clock and find the frame boundary.
-- **Destination MAC address (6 bytes)** and **Source MAC address (6 bytes)** — 48-bit hardware addresses; the most significant bit of the destination distinguishes unicast from multicast, and a separate bit distinguishes globally unique (OUI-assigned) from locally administered addresses.
+- **Destination MAC address (6 bytes)** and **Source MAC address (6 bytes)** — 48-bit hardware addresses; the first bit on the wire (the least significant bit of the first octet) distinguishes unicast from multicast, and a separate bit distinguishes globally unique (OUI-assigned) from locally administered addresses.
 - **EtherType / Length (2 bytes)** — values ≥ 0x0600 indicate the payload protocol (0x0800 = IPv4, 0x86DD = IPv6, 0x8100 = 802.1Q VLAN tag, 0x8847 = MPLS); smaller values indicate frame length (legacy 802.3).
 - **Payload (46–1500 bytes standard, up to ~9000 bytes for jumbo frames)** — the encapsulated upper-layer packet. Jumbo frames are universal in datacenters because they amortize per-frame overhead and reduce CPU interrupt load for bulk transfers.
 - **Frame Check Sequence (FCS, 4 bytes)** — a CRC-32 over the frame for error detection (note: detection, not correction; that is the physical-layer FEC's job).
