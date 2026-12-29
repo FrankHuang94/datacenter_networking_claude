@@ -95,6 +95,7 @@
 25. **[可持续性、功耗与冷却](25_sustainability_power_and_cooling.md)** — 网络的功耗占比、AI 带来的功耗攀升、CPO/LPO 节能效果、液冷、800 VDC 供电与 1 MW 机架、碳排放，以及能效指标。
 26. **[术语表](26_glossary.md)** — 交叉引用的缩略语与术语。
 27. **[简体中文翻译（Chinese Simplified Translation）](27_chinese_simplified_translation.md)** — 将整个知识库完整译为简体中文，收录于单个文件。第 27.*N* 节为第 *N* 章的译文（27.0 为本 README），每一节都附有链接，指向作为权威版本的英文原文。
+28. **[中文高管速览（Executive Overview，PDF）](28_executive_overview_zh.pdf)** — 51 页图文并茂的简体中文简报，将全部 26 章浓缩为便于快速学习的内容：关键结论与数字、每页一个主题、厂商与市场分析、2027 年观察清单、决策者提问清单、自测题和术语表。
 
 （⭐表示核心、深度最大的章节。）
 
