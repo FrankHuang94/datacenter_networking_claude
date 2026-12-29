@@ -288,7 +288,7 @@ This glossary cross-references the key acronyms and terms used throughout the da
 
 **448G / 400G per lane** — the signaling generation after 224G/200G, the basis of 3.2T optics (the higher number is the raw rate, the lower the Ethernet payload rate); being standardized in IEEE P802.3dv; demonstrated in active copper cables, drivers, and TIAs at OFC 2026, with OIF **CEI-448G** the corresponding interface work. (Files 21, 24)
 
-**800 VDC** — the direct-current rack power distribution architecture adopted to feed AI racks approaching 1 MW, transmitting over 150% more power through the same copper than 415/480 VAC and eliminating conversion stages. (File 25)
+**800 VDC** — the direct-current rack power distribution architecture adopted to feed AI racks approaching 1 MW, transmitting (by NVIDIA's account) over 150% more power through the same copper than 415 VAC and eliminating conversion stages. (File 25)
 
 **CMX / context memory** — NVIDIA's BlueField-4-based flash tier for sharing inference KV caches across a cluster over RDMA. (File 18)
 

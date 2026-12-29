@@ -29,7 +29,7 @@ Real frontier-model training combines several of these (3D or 4D parallelism), a
 
 ### The Communication-to-Compute Ratio
 
-The pressure on the network has intensified because **compute has scaled faster than interconnect bandwidth**. Each GPU generation roughly multiplies FLOPS by ~2.5×, while interconnect bandwidth roughly doubles — so the ratio of compute to communication tightens, making the network an ever-larger fraction of the bottleneck. Concretely, gradient AllReduce for a model of P parameters moves on the order of the model size per step; for GPT-3-scale (175B parameters) this is hundreds of gigabytes synchronized per step across the job (sharded among many GPUs), demanding tens of GB/s per GPU sustained; for MoE models at the trillion-parameter scale, AllToAll expert routing can demand on the order of a terabyte per second per GPU at full utilization. The network bandwidth per GPU (hundreds of gigabits to 1.6 terabits per second in the Rubin generation) must keep the GPU's collectives from dominating step time.
+The pressure on the network has intensified because **compute has scaled faster than interconnect bandwidth**. Each GPU generation roughly multiplies FLOPS by ~2.5×, while interconnect bandwidth roughly doubles — so the balance between compute and communication tightens, making the network an ever-larger fraction of the bottleneck. Concretely, gradient AllReduce for a model of P parameters moves on the order of the model size per step; for GPT-3-scale (175B parameters) this is hundreds of gigabytes synchronized per step across the job (sharded among many GPUs), demanding tens of GB/s per GPU sustained; for MoE models at the trillion-parameter scale, AllToAll expert routing can demand on the order of a terabyte per second per GPU at full utilization. The network bandwidth per GPU (hundreds of gigabits to 1.6 terabits per second in the Rubin generation) must keep the GPU's collectives from dominating step time.
 
 ### Collective Bandwidth and the Roofline
 
@@ -44,7 +44,7 @@ A **roofline** analysis frames whether a training job is compute-bound or commun
 
 ```mermaid
 flowchart TB
-  subgraph D1["Scale-up domain (NVLink/NVSwitch, 900 GB/s - 1.8 TB/s per GPU)"]
+  subgraph D1["Scale-up domain (NVLink/NVSwitch, 900 GB/s - 3.6 TB/s per GPU)"]
     a0["GPU"] --- nsw1["NVSwitch"]
     a1["GPU"] --- nsw1
     a2["GPU"] --- nsw1
@@ -54,7 +54,7 @@ flowchart TB
     b0["GPU"] --- nsw2["NVSwitch"]
     b1["GPU"] --- nsw2
   end
-  nsw1 -->|"Scale-out: InfiniBand / RoCE, 400-800 Gb/s per GPU"| SPINE["Clos spine"]
+  nsw1 -->|"Scale-out: InfiniBand / RoCE, 400 Gb/s - 1.6 Tb/s per GPU"| SPINE["Clos spine"]
   nsw2 --> SPINE
 ```
 
@@ -95,7 +95,7 @@ NVIDIA's vertically integrated AI fabric is the reference against which all othe
 - **TPU v4**: 4,096 TPU chips per pod, interconnected in a **3D torus** via the **ICI (Inter-Chip Interconnect)** — 6 optical links per chip (two in each of x, y, z dimensions) — with **optical circuit switching (Palomar)** to reconfigure the torus topology dynamically. Each TPU has about 2.4 Tbps of ICI bandwidth (six links of 50 GB/s each way).
 - **Palomar OCS**: MEMS-based optical circuit switches (e.g., 128×128) reconfigure the inter-block topology in ~milliseconds, letting Google match the topology to the workload's communication pattern — different collectives prefer different topologies — and enabling fault tolerance and incremental upgrades (File 11).
 - **TPU v5e / v5p**: v5e cost-optimized for inference, v5p for training (pods of thousands of chips); v5p provides 4.8 Tbps of ICI bandwidth per chip. Google's ICI + OCS approach gives it topological flexibility that static Clos fabrics lack — a key differentiator and a glimpse of the reconfigurable-fabric future (File 24).
-- **TPU v7 "Ironwood"**: the generation that scaled the OCS approach furthest, organizing chips into cubes joined by optical circuit switches to build pods of **256 chips** and superpods of **9,216 chips** — at 9.6 Tbps of ICI bandwidth per chip — with the OCS layer providing both the dynamic topology and the fault-domain isolation that lets a 9,216-chip system survive individual failures by re-routing around them optically. Ironwood was inference-weighted in its design point, reflecting the shift in AI compute toward serving rather than training. The strategic significance for networking is that Google's OCS bet, made when optical circuit switching looked exotic, now underpins the largest single-vendor coherent accelerator domains in production, and it does so *without* electrical packet switches in the inter-cube path — eliminating the switch tier, and that tier's transceivers and power, that a Clos of equivalent scale would require (Files 11, 25).
+- **TPU v7 "Ironwood"**: the generation that scaled the OCS approach furthest, organizing chips into cubes joined by optical circuit switches to build pods of **256 chips** and superpods of **9,216 chips** — at 9.6 Tbps of ICI bandwidth per chip — with the OCS layer providing both the dynamic topology and the fault-domain isolation that lets a 9,216-chip system survive individual failures by re-routing around them optically. Ironwood was inference-weighted in its design point, reflecting the shift in AI compute toward serving rather than training. The strategic significance for networking is that Google's OCS bet, made when optical circuit switching looked exotic, now underpins some of the largest tightly coupled accelerator domains in production, and it does so *without* electrical packet switches in the inter-cube path — eliminating the switch tier, and that tier's transceivers and power, that a Clos of equivalent scale would require (Files 11, 25).
 - **TPU 8t and TPU 8i (2026)**: the eighth generation **splits the line into separate training and inference parts** — an architectural admission that the two workloads want different networks as well as different silicon. Both double ICI bandwidth to **19.2 Tbps per chip**. The **8t** keeps the 3D torus, scales to 9,600-chip superpods, and joins them through a new scale-out fabric called **Virgo**, which Google says can connect more than 134,000 chips with up to 47 Pbps of bisection bandwidth. The **8i** abandons the torus for **Boardfly**, a low-diameter topology of up to 1,152 chips that cuts the worst-case path from 16 hops to 7, because inference latency depends on hop count in a way that training throughput does not (see the inference-networking deep dive later in this chapter).
 
 ## AWS Trainium Networking
@@ -135,7 +135,7 @@ In-network reduction (NVLS, SHARP) is the key to scaling collectives beyond the 
 | MRC (OCP, 2026) | 800 Gbps, split over up to 8 planes | ~RoCE | Spraying, trimming, selective retransmit | Endpoint only | Scale-out (100,000+ GPUs in two tiers) | Open (OCP) |
 | Spectrum-X | 400–800 Gbps | ~1–2 µs | PFC + NVIDIA CC | Spectrum in-net | Scale-out | NVIDIA Ethernet |
 | UALink 200G (1.0 / 2.0) | 200 Gbps/lane; 800 Gbps per 4-lane Station | <1 µs | Credit | In-network compute (2.0) | Scale-up (to 1,024 accel.) | Open; native switches not shipping |
-| AMD Helios (UALink over Ethernet) | 3.6 TB/s per accelerator | <1 µs | Lossless Ethernet | RCCL | Scale-up (72 GPU rack) | Open protocol on Ethernet switches |
+| AMD Helios (UALink over Ethernet) | 3.6 TB/s per accelerator | <1 µs | Lossless Ethernet | Software (RCCL) | Scale-up (72 GPU rack) | Open protocol on Ethernet switches |
 | Scale-up Ethernet (ESUN / SUE) | link-rate dependent | low, single-hop | lossless L2, optimized headers | vendor-dependent | Scale-up | Open (OCP/IEEE/UEC) |
 | Google ICI (Ironwood / TPU 8) | 1.2 TB/s / 2.4 TB/s | low | Credit | in-fabric | Scale-up+out (to 9,600 chips) | Proprietary (Google) |
 | AWS NeuronLink / NeuronSwitch (Trainium3) | ~2 TB/s | low | Proprietary | Neuron collectives | Scale-up (144 chips) | Proprietary (AWS) |

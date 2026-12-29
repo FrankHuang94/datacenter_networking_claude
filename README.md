@@ -73,7 +73,7 @@ This update did three things: it merged the August 2026 refresh, which had been 
 |---|---|---|
 | 1.6T Ethernet | IEEE 802.3dj in draft | **Approved 9 December 2026** as IEEE Std 802.3dj-2026; over one million 1.6T switch ports shipped in Q3; 400G/lane work begun as P802.3dv (Files 06, 21, 24) |
 | Ultra Ethernet | Specification 1.0 | **Specification 1.1, October 2026**: in-network collectives, programmable congestion management, scale-up headers (Files 06, 24) |
-| AI transport | RoCEv2, Spectrum-X, or UET | A fourth option, **MRC**, from OpenAI and its suppliers, with multi-plane fabrics that reach 100,000+ GPUs in two switch tiers (Files 08, 15, 17) |
+| AI transport | RoCEv2, Spectrum-X, or UET | A fourth option, **MRC**, from OpenAI, Microsoft, and their suppliers, with multi-plane fabrics that reach 100,000+ GPUs in two switch tiers (Files 08, 15, 17) |
 | UALink | Native switch silicon expected late 2026 | **Not shipped**; Marvell dropped its native UALink switch in December. AMD's Helios runs UALink over Ethernet (Files 15, 24) |
 | Scale-up Ethernet | Workstream launched | **ESUN 1.0 published March 2026**; first volume switch shipments in Q3 (Files 06, 24) |
 | Co-packaged optics | Described as shipping from Broadcom and NVIDIA | **Corrected**: NVIDIA is in volume production; Broadcom's Davisson was still sampling. The XPO liquid-cooled pluggable emerged as a rival (File 13) |
@@ -91,7 +91,7 @@ This update did three things: it merged the August 2026 refresh, which had been 
 - **Switch silicon (File 14):** wrong capacities for Tomahawk 4, Trident 4, Teralynx, and Cisco Q100/Q200; Cisco's G100 and G200 are switch chips, not coherent DSPs.
 - **AI systems (Files 07, 15):** the DGX H100 has eight 400G compute NICs, not four; Meta's Research SuperCluster used InfiniBand, not RoCE; TPU v4 link bandwidth was understated fourfold.
 - **RDMA and RoCE (Files 08, 17):** DCQCN timers are microseconds, not milliseconds; RoCEv2 carries no GRH; ReduceScatter is the first half of a ring AllReduce, not the second.
-- **Ethernet and optics (Files 06, 09, 10):** 100GBASE-LR4 uses the LAN-WDM grid; 400ZR's 80–120 km reach is over an amplified span; the Acacia and Marvell DSP names were mixed up.
+- **Ethernet and optics (Files 06, 09, 10, 23):** 100GBASE-LR4 uses the LAN-WDM grid; 400ZR's 80–120 km reach is over an amplified span; the Acacia and Marvell DSP names were mixed up; the reach of 800G on one wavelength was overstated (now about 1,000 km, not 2,000–3,000 km).
 - **CXL (File 04):** NVIDIA's H100 is not a CXL device; Samsung's and SK hynix's module names were swapped.
 - **Acquisitions (Files 21, 23, 24):** Lumentum, not Coherent, bought NeoPhotonics; Microsoft, not Corning, bought Lumenisity.
 

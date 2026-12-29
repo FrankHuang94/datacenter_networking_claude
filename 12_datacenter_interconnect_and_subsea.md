@@ -40,7 +40,7 @@ OTN's rich overhead and protection made it the backbone of carrier transport for
 
 ## Metro and Long-Haul DWDM
 
-The metro and long-haul DWDM systems that carry DCI and backbone traffic are where the coherent technology of File 10 is deployed at its highest performance. Modern systems carry **single-carrier 800G coherent wavelengths**, and now 1.6T per wavelength with Ciena's WaveLogic 6 Extreme (Ciena WaveLogic 5e/6, Nokia PSE-4/5/6 and Infinera ICE6/7, the latter now Nokia) and pack ~96 channels (or 160+ with C+L) onto a fiber pair. Key technologies that extend reach and capacity:
+The metro and long-haul DWDM systems that carry DCI and backbone traffic are where the coherent technology of File 10 is deployed at its highest performance. Modern systems carry **single-carrier 800G coherent wavelengths**, and now 1.6T per wavelength with Ciena's WaveLogic 6 Extreme (Ciena WaveLogic 5e/6, Nokia PSE-V/PSE-6s and Infinera ICE6/7, the latter now Nokia) and pack ~96 channels (or 160+ with C+L) onto a fiber pair. Key technologies that extend reach and capacity:
 - **C+L-band expansion**: adding L-band amplification and channels roughly doubles the wavelengths per fiber, the most direct way to add capacity to an existing fiber plant.
 - **Ultra-low-loss fiber** (G.654, File 09) for the longest amplifier spans.
 - **Raman + EDFA hybrid amplification** for ultra-long spans where EDFA-only OSNR is insufficient.

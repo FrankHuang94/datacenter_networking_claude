@@ -65,3 +65,37 @@ UPDATED | 26_glossary.md | 3024 | 2026-08-13
 UPDATED | README.md | 1823 | 2026-08-13
 
 # TOTAL WORDS: 116069
+
+# === 2026-12-29 UPDATE: merged the August refresh (previously stranded on its own branch), brought content forward to
+# December 2026, corrected factual errors found in a full review, and re-synced section 27. See README for the change list.
+# Word counts after update:
+UPDATED | 01_overview_and_strategic_context.md | 4725 | 2026-12-29
+UPDATED | 02_osi_model_and_datacenter_protocol_stack.md | 4366 | 2026-12-29
+UPDATED | 03_pcie_deep_dive.md | 8042 | 2026-12-29
+UPDATED | 04_cxl_deep_dive.md | 6680 | 2026-12-29
+UPDATED | 05_ucie_and_die_to_die_interconnects.md | 5579 | 2026-12-29
+UPDATED | 06_ethernet_fundamentals_and_datacenter.md | 6378 | 2026-12-29
+UPDATED | 07_infiniband_deep_dive.md | 5499 | 2026-12-29
+UPDATED | 08_rdma_and_roce.md | 3602 | 2026-12-29
+UPDATED | 09_optical_networking_fundamentals.md | 4982 | 2026-12-29
+UPDATED | 10_coherent_optical_and_transceiver_ecosystem.md | 4497 | 2026-12-29
+UPDATED | 11_optical_switching_and_roadm.md | 3294 | 2026-12-29
+UPDATED | 12_datacenter_interconnect_and_subsea.md | 3754 | 2026-12-29
+UPDATED | 13_co_packaged_optics_and_lpo.md | 5290 | 2026-12-29
+UPDATED | 14_network_switching_asics.md | 5102 | 2026-12-29
+UPDATED | 15_ai_networking_and_hpc_fabric.md | 6718 | 2026-12-29
+UPDATED | 16_network_os_sdn_and_programmability.md | 3180 | 2026-12-29
+UPDATED | 17_roce_and_lossless_fabric_deployment.md | 3418 | 2026-12-29
+UPDATED | 18_storage_networking.md | 2875 | 2026-12-29
+UPDATED | 19_network_security_and_zero_trust.md | 3178 | 2026-12-29
+UPDATED | 20_network_virtualization_and_overlay.md | 2806 | 2026-12-29
+UPDATED | 21_400g_800g_1pt6t_transceiver_market.md | 3823 | 2026-12-29
+UPDATED | 22_network_telemetry_and_observability.md | 2803 | 2026-12-29
+UPDATED | 23_vendor_landscape_and_competitive_analysis.md | 6460 | 2026-12-29
+UPDATED | 24_future_roadmaps_and_emerging_technologies.md | 6507 | 2026-12-29
+UPDATED | 25_sustainability_power_and_cooling.md | 3782 | 2026-12-29
+UPDATED | 26_glossary.md | 3289 | 2026-12-29
+UPDATED | README.md | 2304 | 2026-12-29
+UPDATED | 27_chinese_simplified_translation.md | Chinese translation of all files above | 2026-12-29
+
+# TOTAL WORDS (English): 122933
