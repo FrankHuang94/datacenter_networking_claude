@@ -41,7 +41,7 @@ The intended audience spans engineers, architects, product and strategy professi
 25. **[Sustainability, Power, and Cooling](25_sustainability_power_and_cooling.md)** — Networking's power share, AI escalation, CPO/LPO savings, liquid cooling, 800 VDC power delivery and the 1 MW rack, carbon, and efficiency metrics.
 26. **[Glossary](26_glossary.md)** — Cross-referenced acronyms and terms.
 27. **[Chinese Simplified Translation (简体中文翻译)](27_chinese_simplified_translation.md)** — A complete Simplified Chinese translation of the entire database in one file. Section 27.*N* translates File *N* (27.0 is this README), and each section links back to its authoritative English source.
-28. **[Executive Overview, PDF in Chinese (中文高管速览)](28_executive_overview_zh.pdf)** — A 51-page illustrated briefing in Simplified Chinese that condenses all 26 chapters for fast learning: key conclusions and numbers, one topic per page, vendor and market analysis, a 2027 watch list, questions for decision-makers, a self-test, and a glossary.
+28. **[Executive Overview, PDF in Chinese (中文高管速览)](28_executive_overview_zh.pdf)** — A 66-page illustrated briefing in Simplified Chinese, with 13 technical drawings, that condenses all 26 chapters for fast learning: key conclusions and numbers, one topic per page, vendor and market analysis, a 2027 watch list, questions for decision-makers, a self-test, and a glossary.
 
 (⭐ denotes a primary, maximum-depth chapter.)
 
