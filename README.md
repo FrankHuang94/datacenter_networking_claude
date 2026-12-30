@@ -62,7 +62,7 @@ The intended audience spans engineers, architects, product and strategy professi
 
 This database synthesizes publicly available technical knowledge on datacenter networking as of its last update, organized into a coherent, cross-referenced reference. It emphasizes technical depth and roadmap detail, and it favors full prose with tables and worked explanations over bullet outlines. Specific figures (speeds, dates, market shares, product details) reflect the state of the field as of the last update and the published roadmaps current at that time; readers should verify rapidly changing specifics (particularly product roadmaps and market shares) against primary sources.
 
-**Last updated:** 2026-12-29
+**Last updated:** 2026-12-30
 
 ### What Changed in the December 2026 Update
 
@@ -88,6 +88,8 @@ This update did three things: it merged the August 2026 refresh, which had been 
 **Corrections to errors in earlier editions** (the most significant ones):
 
 - **Energy per bit of optics (Files 13, 25):** pluggable and co-packaged links were understated by a factor of about three. The chapters now use NVIDIA's published figures for a 1.6T port: about 30 W pluggable (~19 pJ/bit) against about 9 W co-packaged (~5.6 pJ/bit).
+- **What those optics figures include (Files 13, 24), corrected 30 December:** the 30 W is entirely inside the pluggable module (DSP about 20 W, lasers about 10 W). An earlier version said it included the switch-side SerDes. Source: [NVIDIA on co-packaged optics](https://developer.nvidia.com/blog/scaling-ai-factories-with-co-packaged-optics-for-better-power-efficiency/).
+- **Metro and long-haul latency (Files 01, 12), corrected 30 December:** campus and metro links take 5–400 µs one way, not "tens of microseconds"; light needs about 5 µs per kilometer of fiber, so 80 km alone takes 400 µs.
 - **PCIe (File 03):** FLITs are 256 bytes, not 242. The PCIe 8.0 draft dates were wrong.
 - **Switch silicon (File 14):** wrong capacities for Tomahawk 4, Trident 4, Teralynx, and Cisco Q100/Q200; Cisco's G100 and G200 are switch chips, not coherent DSPs.
 - **AI systems (Files 07, 15):** the DGX H100 has eight 400G compute NICs, not four; Meta's Research SuperCluster used InfiniBand, not RoCE; TPU v4 link bandwidth was understated fourfold.

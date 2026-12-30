@@ -45,7 +45,7 @@ LPO is being standardized and demonstrated rapidly: there are OIF efforts and IE
 
 ### The Power Case for CPO
 
-The power arithmetic is compelling, and there are now shipping products to anchor it. NVIDIA's published comparison puts a **1.6T port built from a pluggable module at about 30 W** (host SerDes plus module DSP plus optics), or roughly **19 pJ/bit**, against **about 9 W for the co-packaged equivalent**, or roughly **5.6 pJ/bit** — **more than three times better** (NVIDIA quotes ~3.5×). Broadcom claims a similar ratio for its own co-packaged switches. Research and roadmap targets for tightly integrated optical engines go lower still, below 2 pJ/bit. At 102.4 Tbps, 21 W saved on each of 64 ports is more than a kilowatt per switch, and across a datacenter of thousands of switches it amounts to megawatts (File 25). CPO is, fundamentally, a power-efficiency play, and the power savings are what justify its enormous engineering and manufacturing difficulty.
+The power arithmetic is compelling, and there are now shipping products to anchor it. NVIDIA's published comparison puts a **1.6T port built from a pluggable module at about 30 W** (about 20 W for the module DSP and 10 W for its lasers), or roughly **19 pJ/bit**, against **about 9 W for the co-packaged equivalent** (about 7 W for the optical engine and 2 W for the external laser source), or roughly **5.6 pJ/bit** — **more than three times better** (NVIDIA quotes ~3.5×). Both figures cover the optics at one end of a link and exclude the switch chip's own SerDes. Broadcom claims a similar ratio for its own co-packaged switches. Research and roadmap targets for tightly integrated optical engines go lower still, below 2 pJ/bit. At 102.4 Tbps, 21 W saved on each of 64 ports is more than a kilowatt per switch, and across a datacenter of thousands of switches it amounts to megawatts (File 25). CPO is, fundamentally, a power-efficiency play, and the power savings are what justify its enormous engineering and manufacturing difficulty.
 
 ### CPO Architecture Options
 
@@ -128,8 +128,8 @@ The single most useful lens for understanding the co-packaged-optics transition 
 | NVLink / on-package | ~1.3 pJ/bit | cm |
 | PCIe / CXL (board) | ~3–5 pJ/bit | 10s of cm |
 | ASIC SerDes to front panel | ~5–10 pJ/bit | inches |
-| Pluggable optics (total, incl. host SerDes and DSP) | ~15–20 pJ/bit | up to km |
-| Co-packaged optics (total, shipping 2026) | ~5–6 pJ/bit (target <2) | up to km |
+| Pluggable optics (module total: DSP and lasers, one end, excl. switch SerDes) | ~15–20 pJ/bit | up to km |
+| Co-packaged optics (optical engine and laser source, one end, shipping 2026) | ~5–6 pJ/bit (target <2) | up to km |
 | Coherent (long-haul) | ~100+ pJ/bit | 1000s of km |
 
 The pattern is unmistakable: energy per bit rises by roughly an order of magnitude each time data crosses a boundary in the interconnect hierarchy, and the **electrical SerDes to the front panel** is a glaring inefficiency — a large share of a pluggable link's energy goes into shoving bits a few inches across the package and board, and then into a DSP that repairs the damage. Co-packaged optics attacks precisely this inefficiency, collapsing the 5–10 pJ/bit electrical-SerDes term to ~1 pJ/bit by shortening the electrical path to millimeters and removing the module DSP, so that what remains (~5–6 pJ/bit in today's products) is dominated by the laser and the optical engine rather than by the electrical interface. This is why CPO is fundamentally an energy-efficiency play, and why the energy-per-bit hierarchy — not raw bandwidth — is the right frame for understanding the optical-integration transition. It is also why the broader trajectory of the field (File 24) is the *flattening* of this hierarchy: pushing low-energy interconnect (UCIe, optics) outward to longer length scales so that the order-of-magnitude jumps soften and the datacenter behaves more like a single tightly coupled machine.

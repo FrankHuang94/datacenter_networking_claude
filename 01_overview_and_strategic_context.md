@@ -58,7 +58,7 @@ flowchart LR
   B --> C["Board<br/>PCIe, CXL<br/>~100 ns, 3-5 pJ/bit"]
   C --> D["Rack<br/>Ethernet, InfiniBand<br/>0.5-5 us"]
   D --> E["Datacenter<br/>Optical SR/DR/FR<br/>5-20 us"]
-  E --> F["Metro / DCI<br/>400G-ZR coherent<br/>tens of us"]
+  E --> F["Metro / DCI<br/>400G-ZR coherent<br/>5-400 us"]
   F --> G["Long-haul / Subsea<br/>Coherent DWDM<br/>ms to 100s ms"]
 ```
 
@@ -74,9 +74,11 @@ It is worth laying out the full hierarchy explicitly, because the entire structu
 | Rack-level | m | Ethernet (DAC/AEC/optical), InfiniBand, RoCEv2 | 5–15 pJ/bit | 0.5–5 µs |
 | Pod-level | 10s of m | Ethernet/IB optical (SR/DR) | ~10 pJ/bit | 1–5 µs |
 | Datacenter-level | 100s of m | Ethernet optical (FR/LR), optical circuit switching | ~15 pJ/bit | 5–20 µs |
-| Campus / metro DCI | 1–80 km | 400G/800G-ZR coherent pluggables | 10s of pJ/bit | 10s of µs |
-| Long-haul / regional | 80–3000 km | Coherent DWDM, ROADM, OTN | 100s of pJ/bit | ms |
-| Subsea / intercontinental | 1000s of km | Submarine coherent DWDM, repeatered EDFA | 100s of pJ/bit | 10s–100s of ms |
+| Campus / metro DCI | 1–80 km | 400G/800G-ZR coherent pluggables | 10s of pJ/bit | 5–400 µs |
+| Long-haul / regional | 80–3000 km | Coherent DWDM, ROADM, OTN | 100s of pJ/bit | 0.4–15 ms |
+| Subsea / intercontinental | 1000s of km | Submarine coherent DWDM, repeatered EDFA | 100s of pJ/bit | 10s of ms (100+ ms round trip) |
+
+From the campus tier outward, latency is set by the speed of light in fiber, about 5 µs per kilometer. The figures for those tiers are one-way propagation times; a round trip takes twice as long.
 
 The energy-per-bit column tells a story that drives much of the technology roadmap: every time data crosses a boundary in this hierarchy, the energy cost rises by roughly an order of magnitude, and the latency rises commensurately. The entire thrust of co-packaged optics, chiplet integration, and memory disaggregation is to flatten this hierarchy — to push high-bandwidth, low-energy interconnect outward to longer length scales, so that, for example, a memory pool 10 meters away can be accessed almost as cheaply as memory on the local board.
 
