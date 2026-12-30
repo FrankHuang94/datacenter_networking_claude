@@ -144,6 +144,7 @@
 - **光学器件的每比特能耗（第 13、25 章）：** 此前给出的可插拔链路和共封装链路能耗偏低，仅为实际值的三分之一左右。现在这两章采用 NVIDIA 公布的 1.6T 端口数据：可插拔方案约 30 W（约 19 pJ/bit），共封装方案约 9 W（约 5.6 pJ/bit）。
 - **上述光学功耗的统计范围（第 13、24 章），12 月 30 日更正：** 30 W 全部在可插拔模块之内（DSP 约 20 W，激光器约 10 W）。此前的版本误称其包含交换机一侧的 SerDes。来源：[NVIDIA 关于共封装光学的说明](https://developer.nvidia.com/blog/scaling-ai-factories-with-co-packaged-optics-for-better-power-efficiency/)。
 - **城域与长途时延（第 1、12 章），12 月 30 日更正：** 园区与城域链路的单程时延为 5–400 µs，而非“数十微秒”；光在光纤中每公里约需 5 µs，仅 80 公里就需要 400 µs。
+- **交换机缓冲区容量（第 14 章），12 月 30 日更正：** 此前称高带宽交换芯片的缓冲区小于 50 MB，这只符合较早几代产品。Tomahawk 5 为 165 MB（[Arista](https://arista.com/assets/data/pdf/Whitepapers/7060X6-Series-AI-Networking-at-800G-White-Paper.pdf)）；深缓冲的 Jericho2 为 8 GB，而非数百 MB（[Broadcom](https://docs.broadcom.com/doc/88690-PB100)）。
 - **PCIe（第 3 章）：** FLIT 为 256 字节，而非 242 字节。PCIe 8.0 草案的日期有误。
 - **交换芯片（第 14 章）：** Tomahawk 4、Trident 4、Teralynx 以及 Cisco Q100/Q200 的容量有误；Cisco 的 G100 和 G200 是交换芯片，而非相干 DSP。
 - **AI 系统（第 7、15 章）：** DGX H100 有八个 400G 计算网卡，而非四个；Meta 的 Research SuperCluster 使用的是 InfiniBand，而非 RoCE；此前给出的 TPU v4 链路带宽仅为实际值的四分之一。
@@ -2732,7 +2733,7 @@ flowchart LR
 **流量管理器（traffic manager）** 负责出端口一侧的缓存与调度。每个端口都有入端口队列和出端口队列——通常是**每端口 8 个优先级队列**（对应第 6 章所述的 8 种服务类别/PFC 优先级）。队列间的调度使用**严格优先级（Strict Priority，SP）**（始终服务优先级最高的非空队列）、**亏损加权轮询（Deficit Weighted Round Robin，DWRR）**（按比例分配带宽），或两者的混合（对时延敏感类别用 SP，其余用 DWRR）。一个关键的架构选择是**缓冲区模型（buffer model）**：
 - **共享缓冲区（shared buffer）**：一大块缓冲存储器根据需要在各端口间动态分配。Broadcom 的 Trident/Tomahawk 系列采用共享缓冲区，在给定内存量下最大化突发吸收能力，但使每端口的行为可预测性降低。
 - **分布式（每端口独立）缓冲区（distributed buffer）**：每个端口拥有自己的缓冲区，提供可预测的每端口时延，但限制了总的突发吸收能力。
-- **深缓冲（deep buffer）**：面向路由的 ASIC（如 Broadcom Jericho）使用非常大的缓冲区（数百 MB），以吸收大规模突发并处理广域网（WAN）规模的流量，相较之下高带宽数据中心交换机的缓冲区较浅（小于 50MB）。
+- **深缓冲（deep buffer）**：面向路由的 ASIC（如 Broadcom Jericho）使用非常大的缓冲区，以 GB 计（Jericho2 配备 8 GB 封装内 HBM），以吸收大规模突发并处理广域网（WAN）规模的流量。相比之下，高带宽数据中心交换机采用**浅缓冲**：由所有端口共享的片上存储器，Tomahawk 5 约为 165 MB，折合每个 800G 端口约 2.6 MB。
 
 缓冲区架构是 AI 网络结构设计中的一个决定性权衡：深缓冲能够吸收 AllReduce（第 15 章）的同步突发流量，但会增加时延与成本；而浅缓冲交换机则依赖拥塞控制来保持队列短小——这是 AI 网络结构设计中的核心争论之一。
 
@@ -2768,7 +2769,7 @@ flowchart LR
 
   **Tomahawk 6 是全球首款 102.4 Tbps 交换芯片。** 它于 2025 年开始出货，Broadcom 在 2026 年 12 月称其正在批量出货，并已部署在大型数据中心。它分化出若干变体，恰好对应贯穿本知识库的几组矛盾。**TH6-Davisson** 集成了**共封装光学**，提供 102.4 Tbps 的光学 I/O 容量；截至 2026 年底，它仍处于向早期体验客户送样的阶段（第 13 章）。**Tomahawk Ultra** 则走向另一个方向，以端口基数换取**低时延和网内归约**，在 Broadcom 的 **SUE（Scale-Up Ethernet）** 框架下服务于**纵向扩展**域——这是 Broadcom 用以太网对 NVLink 和 UALink 作出的回应（第 6、24 章）。约 200 Tbps 的 **Tomahawk 7** 计划于 2027 年推出。如今，同一个产品家族覆盖了横向扩展 spine 层、向共封装光学的过渡以及纵向扩展网状互连，这也很好地概括了 Broadcom 的地位为何难以撼动。
 
-- **Jericho 系列**（运营商/服务提供商路由）：**深缓冲**、功能丰富的路由 ASIC（Jericho2、Jericho2c，以及面向 AI 的 **Jericho3-AI**），配备数百 MB 到数 GB 的缓冲区和丰富的 QoS，用于运营商平台和深缓冲平台，例如 Cisco 的 NCS 5500 以及 Arista 的 7280R 和 7800R。Jericho3-AI 专门针对 AI 流量模式，将深缓冲、调度式网络技术引入 AI 网络——这是有别于浅缓冲 Tomahawk 的另一种设计理念。**Jericho 4**（2025 年 8 月发布，51.2 Tbps，配备 HBM 数据包缓冲和 3.2 Tbps 的“HyperPort”）将该产品线延伸至跨域扩展（scale-across）角色，在相距 100 公里以上的数据中心之间承载无损 RoCE 流量（第 12 章）。
+- **Jericho 系列**（运营商/服务提供商路由）：**深缓冲**、功能丰富的路由 ASIC（Jericho2、Jericho2c，以及面向 AI 的 **Jericho3-AI**），配备数 GB 的缓冲区（Jericho2 为 8 GB 封装内 HBM）和丰富的 QoS，用于运营商平台和深缓冲平台，例如 Cisco 的 NCS 5500 以及 Arista 的 7280R 和 7800R。Jericho3-AI 专门针对 AI 流量模式，将深缓冲、调度式网络技术引入 AI 网络——这是有别于浅缓冲 Tomahawk 的另一种设计理念。**Jericho 4**（2025 年 8 月发布，51.2 Tbps，配备 HBM 数据包缓冲和 3.2 Tbps 的“HyperPort”）将该产品线延伸至跨域扩展（scale-across）角色，在相距 100 公里以上的数据中心之间承载无损 RoCE 流量（第 12 章）。
 
 - **Ramon**（矩阵芯片）：与 Jericho 线卡配对使用的交换矩阵芯片，用于在内部构建大型多机箱 Clos 系统。
 
@@ -2820,7 +2821,9 @@ NVIDIA 交换芯片的独特之处在于与 GPU、网卡和集合通信软件**�
 
 ### 扩展深入探讨：共享缓冲区与深缓冲之争，以及 AI 网络结构的辩论
 
-交换芯片中最具深远影响的架构选择之一——也是被 AI 推向风口浪尖的一项选择——就是缓冲区架构，**浅共享缓冲**交换机与**深缓冲**交换机之间的争论值得详细展开。Broadcom Tomahawk 系列是浅共享缓冲理念的典型代表：相对较小的总缓冲量（数十 MB）在所有端口间动态共享，针对最低时延和最高每瓦带宽进行优化，其前提假设是拥塞控制能保持队列短小、突发流量持续时间短暂。Broadcom Jericho 系列（以及类似的深缓冲路由芯片）则持相反观点：数百 MB 乃至数 GB 的缓冲区（通常使用片外 HBM 或专用缓冲存储器），能够吸收大规模、持续的突发流量，并提供丰富的按流排队能力，代价是更高的时延、功耗和成本。
+交换芯片中最具深远影响的架构选择之一——也是被 AI 推向风口浪尖的一项选择——就是缓冲区架构，**浅共享缓冲**交换机与**深缓冲**交换机之间的争论值得详细展开。Broadcom Tomahawk 系列是浅共享缓冲理念的典型代表：相对较小的片上缓冲（Tomahawk 2 为 42 MB，Tomahawk 5 为 165 MB）在所有端口间动态共享，针对最低时延和最高每瓦带宽进行优化，其前提假设是拥塞控制能保持队列短小、突发流量持续时间短暂。Broadcom Jericho 系列（以及类似的深缓冲路由芯片）则持相反观点：数 GB 的缓冲区（使用封装内 HBM 或专用外部存储器），能够吸收大规模、持续的突发流量，并提供丰富的按流排队能力，代价是更高的时延、功耗和成本。
+
+“浅”是相对于带宽而言，并非指绝对容量。片上缓冲每一代都在增大，但带宽增长得更快。两者相除可得：Tomahawk 5 在 51.2 Tbps 满速下约能容纳 26 µs 的流量，低于 6.4 Tbps 的 Tomahawk 2 的约 52 µs；而 Jericho2 的 8 GB 在 4.8 Tbps 下约能容纳 13 ms。（来源：基于 Tomahawk 的交换机见 [Arista 7060X6 白皮书](https://arista.com/assets/data/pdf/Whitepapers/7060X6-Series-AI-Networking-at-800G-White-Paper.pdf)和 [Juniper QFX 缓冲区表](https://www.juniper.net/documentation/us/en/software/junos/traffic-mgmt-qfx/topics/concept/cos-qfx-series-buffer-configuration-understanding.html)；Jericho2 见 [Broadcom BCM88690 产品简介](https://docs.broadcom.com/doc/88690-PB100)。）
 
 对于 AI 网络结构而言，这一选择颇具争议。AllReduce 操作产生的同步 incast 流量——数千个 GPU 同时向一个聚合点发起突发——可能在瞬间要求远超浅缓冲交换机所能提供的缓冲能力，从而触发 PFC 及其一系列病理问题（第 17 章）。深缓冲的拥护者（以及 Broadcom 自家专为 AI 推出的深缓冲 ASIC Jericho3-AI）认为，用缓冲区吸收这些突发流量比依赖拥塞控制来预防它们更为稳健，而调度式、基于信元（cell）的网络结构（将信元喷洒（spray）到整个结构中再重新组装，深缓冲机箱正是这样做的）能提供近乎理想的负载均衡，从而克服 ECMP 的“大象流”（elephant-flow）问题（第 17 章）。浅缓冲的拥护者则反驳称，深缓冲会增加时延（这对时延敏感的集合通信而言是大忌），良好的拥塞控制和数据包喷洒（Ultra Ethernet）无需大缓冲区即可保持队列短小，而且浅缓冲交换机能提供更高的每瓦、每美元带宽。最终的取舍取决于具体工作负载和设计，各大厂商也通过同时提供两种方案来对冲风险——但这场缓冲之争仍是 AI 网络结构交换机设计中最具代表性的技术争论之一，并直接映射到“调度式网络结构”与“拥塞控制”这一更广泛的哲学分野。
 
